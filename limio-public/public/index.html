@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="local-token" content="__TOKEN__">
+  <title>Lumio AI</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <div class="app empty" id="app">
+    <header class="topbar">
+      <div class="top-left">
+        <button class="menu-button" id="open-menu" type="button" aria-label="チャット履歴を開く" aria-controls="sidebar" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></svg>
+        </button>
+        <div class="brand"><span class="brand-icon" aria-hidden="true">AI</span><span>Lumio</span></div>
+      </div>
+    </header>
+    <div class="backdrop" id="backdrop" hidden></div>
+    <aside class="sidebar" id="sidebar" role="dialog" aria-modal="true" aria-label="チャット履歴" hidden>
+      <div class="sidebar-head">
+        <strong>Lumio</strong>
+        <button class="menu-button" id="close-menu" type="button" aria-label="メニューを閉じる">×</button>
+      </div>
+      <button class="new-chat" id="new-chat" type="button">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <span>新しいチャット</span>
+      </button>
+      <h2>過去のチャット</h2>
+      <div class="history-list" id="history-list"></div>
+      <p class="history-note" id="storage-note">履歴はこのブラウザに保存されます。</p>
+    </aside>
+    <main class="stage">
+      <section class="welcome" id="welcome">
+        <div class="hero-icon" aria-hidden="true">
+          <svg viewBox="0 0 48 48" fill="none"><path d="M24 4c2.5 12.2 7.8 17.5 20 20-12.2 2.5-17.5 7.8-20 20C21.5 31.8 16.2 26.5 4 24 16.2 21.5 21.5 16.2 24 4Z" fill="currentColor"/></svg>
+        </div>
+        <h1>何を話しましょう？</h1>
+        <p>質問、アイデア、プログラミングの相談まで。</p>
+      </section>
+      <section class="thread" id="thread" aria-label="会話" aria-live="polite"></section>
+      <div class="composer-area">
+        <form class="composer" id="form">
+          <textarea id="prompt" rows="1" placeholder="メッセージを入力…" aria-label="メッセージ"></textarea>
+          <button class="send" id="send" type="submit" aria-label="送信" title="送信" disabled>
+            <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 19V5m-6 6 6-6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </form>
+        <p class="hint"><kbd>Enter</kbd> 送信 <span>·</span> <kbd>Shift + Enter</kbd> 改行</p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
